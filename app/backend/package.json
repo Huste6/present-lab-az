@@ -1,0 +1,14 @@
+{
+  "name": "lab-azure-backend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mssql": "^10.0.2",
+    "@azure/storage-blob": "^12.17.0",
+    "@azure/identity": "^4.0.0"
+  }
+}

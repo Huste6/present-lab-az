@@ -1,0 +1,22 @@
+module "appgateway" {
+  source                    = "../../modules/appgateway"
+  name                      = local.appgateway_name
+  sku_name                  = local.appgateway_sku_name
+  sku_tier                  = local.appgateway_sku_tier
+  sku_capacity              = local.appgateway_sku_capacity
+  frontend_port             = local.appgateway_frontend_port
+  probe_path                = local.appgateway_probe_path
+  probe_interval            = local.appgateway_probe_interval
+  probe_timeout             = local.appgateway_probe_timeout
+  probe_unhealthy_threshold = local.appgateway_probe_threshold
+  probe_protocol            = local.appgateway_probe_protocol
+  backend_http_port         = local.appgateway_backend_http_port
+  backend_http_protocol     = local.appgateway_backend_http_protocol
+  backend_http_timeout      = local.appgateway_backend_http_timeout
+  request_routing_priority  = local.appgateway_routing_priority
+  location                  = data.terraform_remote_state.foundation.outputs.location
+  resource_group_name       = data.terraform_remote_state.foundation.outputs.rg_name
+  subnet_id                 = data.terraform_remote_state.network.outputs.subnet_ids["app-gw-subnet"]
+  app_service_hostname      = data.terraform_remote_state.platform.outputs.app_hostname
+  tags                      = local.tags
+}
